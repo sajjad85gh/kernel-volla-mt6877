@@ -16,6 +16,9 @@
  */
 struct IMGSENSOR_SENSOR_LIST
 	gimgsensor_sensor_list[MAX_NUM_OF_SUPPORT_SENSOR] = {
+#if defined(OV50A40TSP_MIPI_RAW)
+	{OV50A40TSP_SENSOR_ID, SENSOR_DRVNAME_OV50A40TSP_MIPI_RAW,OV50A40TSP_MIPI_RAW_SensorInit},
+#endif
 /*prize add by zhuzhengjiang start*/
 #if defined(S5KGN1SP_MIPI_RAW)
 	{S5KGN1SP_SENSOR_ID, SENSOR_DRVNAME_S5KGN1SP_MIPI_RAW, S5KGN1SP_MIPI_RAW_SensorInit},
@@ -129,7 +132,7 @@ struct IMGSENSOR_SENSOR_LIST
 #if defined(GC2385MACRO_MIPI_RAW)
     {GC2385MACRO_SENSOR_ID, SENSOR_DRVNAME_GC2385MACRO_MIPI_RAW,GC2385MACRO_MIPI_RAW_SensorInit},
 #endif
-//prize add by lipengpeng 20200309 end 
+//prize add by lipengpeng 20200309 end
 #if defined(IMX586_MIPI_RAW)
 {IMX586_SENSOR_ID, SENSOR_DRVNAME_IMX586_MIPI_RAW, IMX586_MIPI_RAW_SensorInit},
 #endif
@@ -161,11 +164,11 @@ struct IMGSENSOR_SENSOR_LIST
 #if defined(IMX350_MIPI_RAW)
 {IMX350_SENSOR_ID, SENSOR_DRVNAME_IMX350_MIPI_RAW, IMX350_MIPI_RAW_SensorInit},
 #endif
-//drv add by lipengpeng 20230830 start 
+//drv add by lipengpeng 20230830 start
 #if defined(IMX350GMS_MIPI_RAW)
 {IMX350GMS_SENSOR_ID, SENSOR_DRVNAME_IMX350GMS_MIPI_RAW, IMX350GMS_MIPI_RAW_SensorInit},
 #endif
-//drv add by lipengpeng 20230830 end 
+//drv add by lipengpeng 20230830 end
 #if defined(IMX351_MIPI_RAW)
 {IMX351_SENSOR_ID, SENSOR_DRVNAME_IMX351_MIPI_RAW, IMX351_MIPI_RAW_SensorInit},
 #endif
@@ -414,7 +417,7 @@ struct IMGSENSOR_SENSOR_LIST
 #if defined(OV20880_MIPI_RAW)
 {OV20880MIPI_SENSOR_ID, SENSOR_DRVNAME_OV20880_MIPI_RAW,OV20880_MIPI_RAW_SensorInit},
 #endif
-//drv add by lipengpeng 20230731 start 
+//drv add by lipengpeng 20230731 start
 #if defined(OV20880GMS_MIPI_RAW)
 {OV20880MIPIGMS_SENSOR_ID, SENSOR_DRVNAME_OV20880GMS_MIPI_RAW,OV20880GMS_MIPI_RAW_SensorInit},
 #endif
@@ -424,7 +427,7 @@ struct IMGSENSOR_SENSOR_LIST
 #if defined(OV50C40GMS_MIPI_RAW)
 {OV50C40GMS_SENSOR_ID, SENSOR_DRVNAME_OV50C40GMS_MIPI_RAW,OV50C40GMS_MIPI_RAW_SensorInit},
 #endif
-//drv add by lipengpeng 20230731 end 
+//drv add by lipengpeng 20230731 end
 #if defined(OV48B_MIPI_RAW)
 {OV48B_SENSOR_ID, SENSOR_DRVNAME_OV48B_MIPI_RAW,
 	OV48B_MIPI_RAW_SensorInit},
@@ -731,11 +734,11 @@ struct IMGSENSOR_SENSOR_LIST
 #if defined(S5K4H7LN_MIPI_RAW)
 	{S5K4H7LN_SENSOR_ID, SENSOR_DRVNAME_S5K4H7LN_MIPI_RAW, S5K4H7LN_MIPI_RAW_SensorInit},
 #endif
-//drv add by lipengpeng 20230810 start 
+//drv add by lipengpeng 20230810 start
 #if defined(HI5022WIDE_MIPI_RAW)
 {HI5022WIDE_SENSOR_ID, SENSOR_DRVNAME_HI5022WIDE_MIPI_RAW, HI5022WIDE_MIPI_RAW_SensorInit},
 #endif
-//drv add by lipengpeng 20230810 end 
+//drv add by lipengpeng 20230810 end
 	/*  ADD sensor driver before this line */
 	{0, {0}, NULL}, /* end of list */
 };

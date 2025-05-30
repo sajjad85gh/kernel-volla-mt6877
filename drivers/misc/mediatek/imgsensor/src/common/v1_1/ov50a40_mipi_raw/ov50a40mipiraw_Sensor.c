@@ -46,6 +46,11 @@
 #define  REMOSAIC_SUPPORT 1  // prize add by zhuzhengjiang for disable remosaic 
 #define  SENSOR_AGAIN_MAX_256 0  // prize add by zhuzhengjiang for  sensor gain 256 
 
+// prize add by chenwenhui start
+#define Module_Id 0xA6 //sunny
+#define Eeprom_Addr 0xA0
+// prize add by chenwenhui end
+
 static DEFINE_SPINLOCK(imgsensor_drv_lock);
 
 static struct imgsensor_info_struct imgsensor_info = {
@@ -403,6 +408,19 @@ static kal_uint16 read_cmos_sensor(kal_uint32 addr)
 	return get_byte;
 }
 
+static kal_uint16 read_cmos_sensor_eeprom(kal_uint32 addr)
+{
+	kal_uint16 get_byte = 0;
+	char pu_send_cmd[2] = {
+		(char)((addr >> 8) & 0xff),
+		(char)(addr & 0xff)
+	};
+
+	iReadRegI2C(pu_send_cmd, 2, (u8 *)&get_byte, 1, Eeprom_Addr);
+
+	return get_byte;
+}
+
 static void write_cmos_sensor(kal_uint32 addr, kal_uint32 para)
 {
 	char pusendcmd[4] = {(char)(addr >> 8),
@@ -748,7 +766,12 @@ static kal_uint32 get_imgsensor_id(UINT32 *sensor_id)
 {
 	kal_uint8 i = 0;
 	kal_uint8 retry = 2;
-	
+
+	if (Module_Id != read_cmos_sensor_eeprom(0xF78)) {
+		*sensor_id = 0xFFFFFFFF;
+		return ERROR_SENSOR_CONNECT_FAIL;
+	}
+
 	while (imgsensor_info.i2c_addr_table[i] != 0xff) {
 		spin_lock(&imgsensor_drv_lock);
 		imgsensor.i2c_write_id = imgsensor_info.i2c_addr_table[i];

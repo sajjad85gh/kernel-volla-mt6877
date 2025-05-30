@@ -98,7 +98,7 @@ CONFIG_MT6360_PMIC=y
 CONFIG_MT6360_LDO=y
 #//prize modify by zhuzhengjiang for camera start
 #CONFIG_CUSTOM_KERNEL_IMGSENSOR="imx586_mipi_raw imx576_mipi_raw s5k3m5sx_mipi_raw imx481_mipi_raw imx519_mipi_raw imx398_mipi_raw imx350_mipi_raw s5k2l7_mipi_raw imx386_mipi_raw imx386_mipi_mono s5k2t7sp_mipi_raw imx499_mipi_raw s5kjd1_mipi_raw"
-CONFIG_CUSTOM_KERNEL_IMGSENSOR="ov50a40_mipi_raw ov16a1q_mipi_raw gc02m1macro_mipi_raw gc08a3wide_mipi_raw"
+CONFIG_CUSTOM_KERNEL_IMGSENSOR="ov50a40_mipi_raw ov50a40tsp_mipi_raw ov16a1q_mipi_raw gc02m1macro_mipi_raw gc08a3wide_mipi_raw"
 CONFIG_MTK_LENS_DW9781CAF_SUPPORT=y
 //prize add by wangfei del 
 #CONFIG_PRIZE_DUAL_CAMERA_ENABLE=y    
