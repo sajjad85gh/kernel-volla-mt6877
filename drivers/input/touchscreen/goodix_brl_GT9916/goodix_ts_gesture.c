@@ -55,7 +55,7 @@ struct gesture_module {
 static struct gesture_module *gsx_gesture; /*allocated in gesture init module*/
 static bool module_initialized;
 
-static void gesture_wakeup()
+static void gesture_wakeup(void)
 {
 	struct goodix_ts_core *cd = g_ts_core;
 	mutex_lock(&cd->ts_mutex);
